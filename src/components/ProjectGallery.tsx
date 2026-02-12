@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "./ui/ScrollReveal";
+import { TiltCard } from "./ui/TiltCard";
+import { TextReveal } from "./ui/TextReveal";
 import { CaseStudyModal } from "./CaseStudyModal";
+import { useIsTouch } from "@/hooks/useIsTouch";
 
 export interface Project {
   id: string;
@@ -143,6 +146,7 @@ const cardVariants = {
 
 export function ProjectGallery() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const isTouch = useIsTouch();
 
   return (
     <section id="gallery" className="relative py-24 md:py-28 lg:py-32 px-6 md:px-12 lg:px-20 xl:px-28 bg-[#F8F9FA]">
@@ -152,7 +156,10 @@ export function ProjectGallery() {
             Portfolio
           </span>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-[#1A2E5A] mb-4">
-            Our <span className="text-[#FF8C00]">Projects</span>
+            <TextReveal trigger="onView">Our </TextReveal>
+            <span className="text-[#FF8C00]">
+              <TextReveal trigger="onView">Projects</TextReveal>
+            </span>
           </h2>
           <p className="text-base md:text-lg text-[#1A2E5A]/70 max-w-2xl leading-[1.625]">
             Explore our successful installations across Dubai&apos;s most prestigious venues.
@@ -186,10 +193,12 @@ export function ProjectGallery() {
               viewport={{ once: true, margin: "-50px" }}
               className={sizeClass}
             >
-              <ProjectCard
-                project={project}
-                onClick={() => setSelectedProject(project)}
-              />
+              <TiltCard disabled={isTouch} className="h-full w-full">
+                <ProjectCard
+                  project={project}
+                  onClick={() => setSelectedProject(project)}
+                />
+              </TiltCard>
             </motion.div>
           );
         })}

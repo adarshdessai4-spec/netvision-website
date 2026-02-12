@@ -3,6 +3,9 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
+import { MagneticButton } from "./ui/MagneticButton";
+import { TextReveal } from "./ui/TextReveal";
+import { useIsTouch } from "@/hooks/useIsTouch";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -33,6 +36,8 @@ const maskRevealVariants = {
 };
 
 export function Hero() {
+  const isTouch = useIsTouch();
+
   return (
     <section className="relative min-h-screen flex flex-col lg:flex-row items-center overflow-hidden pt-20 md:pt-24 lg:pt-0 bg-[#F8F9FA]">
       {/* Gradient orbs for ambiance */}
@@ -53,21 +58,19 @@ export function Hero() {
           Dubai&apos;s Elite IT & AV Partner
         </motion.span>
 
-        {/* Mask-reveal heading - words slide up from invisible lines */}
+        {/* Staggered character-by-character text reveal */}
         <motion.h1
           variants={itemVariants}
           className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1] text-[#1A2E5A] mb-4 md:mb-6 overflow-hidden"
         >
-          <motion.span
-            variants={maskRevealVariants}
-            className="block"
-            style={{ lineHeight: 1.1 }}
-          >
-            Visionary IT & AV Solutions for{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8C00] to-[#FF8C00]/80">
-              Dubai&apos;s Elite
-            </span>
-          </motion.span>
+          <TextReveal trigger="onMount" delay={0.2}>
+            {"Visionary IT & AV Solutions for "}
+          </TextReveal>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8C00] to-[#FF8C00]/80">
+            <TextReveal trigger="onMount" delay={0.5}>
+              {"Dubai's Elite"}
+            </TextReveal>
+          </span>
         </motion.h1>
 
         <motion.p
@@ -81,15 +84,16 @@ export function Hero() {
           variants={itemVariants}
           className="flex flex-col sm:flex-row gap-3 sm:gap-4"
         >
-          <a
+          <MagneticButton
             href="#services"
+            disabled={isTouch}
             className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 md:px-8 md:py-4 rounded-full bg-[#FF8C00] text-white font-semibold hover:bg-[#E67D00] transition-all duration-200 shadow-lg shadow-[#FF8C00]/25 btn-primary-orange"
           >
             <span className="text-sm md:text-base">Explore Services</span>
             <ArrowRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" />
-          </a>
+          </MagneticButton>
           <a
-            href="#contact"
+            href="/contact"
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 md:px-8 md:py-4 rounded-full glass text-[#1A2E5A] font-medium border border-[#1A2E5A]/10 hover:border-[#FF8C00]/40 transition-all duration-200"
           >
             <Play className="w-4 h-4 md:w-5 md:h-5 text-[#FF8C00]" />

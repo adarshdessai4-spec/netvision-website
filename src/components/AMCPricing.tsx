@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Shield, Zap, CreditCard, Check } from "lucide-react";
 import { ScrollReveal } from "./ui/ScrollReveal";
+import { TextReveal } from "./ui/TextReveal";
 import { PaymentSuccess } from "./ui/PaymentSuccess";
 
 const plans = [
@@ -87,8 +88,10 @@ export function AMCPricing() {
             AMC Plans
           </span>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-[#1A2E5A] mb-4">
-            Annual Maintenance{" "}
-            <span className="text-[#FF8C00]">Contracts</span>
+            <TextReveal trigger="onView">Annual Maintenance </TextReveal>
+            <span className="text-[#FF8C00]">
+              <TextReveal trigger="onView">Contracts</TextReveal>
+            </span>
           </h2>
           <p className="text-base md:text-lg text-[#1A2E5A]/70 max-w-2xl leading-[1.625]">
             Choose the right level of support for your business. All plans include our commitment to uptime and excellence.
@@ -212,7 +215,7 @@ export function AMCPricing() {
               <motion.div
                 className={`relative rounded-2xl overflow-hidden glass border transition-all duration-300 bg-white/90 ${
                   plan.popular
-                    ? "border-[#FF8C00]/50 md:-mt-4 md:mb-4"
+                    ? "border-[#FF8C00]/50 md:-mt-4 md:mb-4 shadow-[0_0_30px_-5px_rgba(255,140,0,0.25)]"
                     : "border-[#1A2E5A]/10"
                 }`}
                 whileHover={{
